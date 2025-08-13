@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire Fun Animé</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+body, html {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Fond animé gradient */
+body {
+    background: linear-gradient(-45deg, #ff6b81, #f5a623, #4facfe, #00f2fe);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Particules scintillantes */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fond derrière tout */
+    pointer-events: none; /* Ne bloque pas les clics */
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0px); opacity: 0.7;}
+    100% { transform: translateY(-1000px); opacity: 0;}
+}
+
+/* Formulaire centré et visible */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; /* Toujours au-dessus */
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Logo animé */
+.logo {
+    max-width: 150px;
+    display: block;
+    margin: 0 auto 20px;
+    animation: rotateLogo 6s linear infinite;
+}
+
+@keyframes rotateLogo {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(15deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Titre scintillant */
+h2 {
+    text-align: center;
+    color: #ff6b81;
+    margin-bottom: 20px;
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px #ff6b81, 0 0 10px #f5a623; }
+    100% { text-shadow: 0 0 20px #ff6b81, 0 0 30px #4facfe; }
+}
+
+/* Champs animés */
+input:focus, select:focus {
+    transform: scale(1.05);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px #fff;
+    background-color: #fff7;
+}
+
+/* Boutons colorés */
+button {
+    background: linear-gradient(45deg, #ff6b81, #f5a623, #4facfe);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s all;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #4facfe, #f5a623, #ff6b81);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- Particules -->
+<div id="particles"></div>
+
+<!-- Formulaire -->
+<div class="card animate_animated animate_fadeIn">
+    <img src="logo.png.jpg" alt="Logo" class="logo">
+
+    <h2>Formulaire d'inscription</h2>
+
+    <form>
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="nom" placeholder="Votre nom" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="prenom" class="form-label">Prénom</label>
+            <input type="text" class="form-control" id="prenom" placeholder="Votre prénom" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="whatsapp" class="form-label">Contact WhatsApp</label>
+            <input type="text" class="form-control" id="whatsapp" placeholder="Votre contact WhatsApp" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Votre email" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="niveau" class="form-label">Niveau en arabe</label>
+            <select class="form-select" id="niveau" required>
+                <option value="">Choisir votre niveau</option>
+                <option value="sait_lire">Je sais déjà lire</option>
+                <option value="ne_sait_pas_lire">Je ne sais pas lire</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="preuve" class="form-label">Preuve de paiement</label>
+            <input type="file" class="form-control" id="preuve" accept=".jpg,.png,.pdf" required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">S’inscrire</button>
+        </div>
+    </form>
+</div>
+
+<script>
+// Création de particules scintillantes
+const particlesContainer = document.getElementById('particles');
+for(let i=0; i<50; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    let size = Math.random() * 8 + 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * window.innerWidth + 'px';
+    p.style.top = Math.random() * window.innerHeight + 'px';
+    p.style.animationDuration = (Math.random() * 10 + 5) + 's';
+    particlesContainer.appendChild(p);
+}
+</script>
+
+</body>
+</html>
